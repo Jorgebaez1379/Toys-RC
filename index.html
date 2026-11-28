@@ -37,6 +37,20 @@ header{min-height:76px}
 .categories{grid-template-columns:repeat(2,1fr)}
 h2{font-size:23px}
 }
+
+/* Portada completa y legible, especialmente en teléfonos */
+.hero{background:#080808!important;display:flex;align-items:center;gap:20px;min-height:0;padding:24px 4%;isolation:isolate}
+.hero:before{content:"";position:relative;display:block;flex:1 1 55%;width:55%;height:clamp(260px,35vw,520px);background:url('portada-toys-rc.jpg') center/contain no-repeat;pointer-events:none}
+.hero>div{flex:1 1 40%;max-width:none;text-shadow:none}
+.hero:after{display:none}
+@media(max-width:700px){
+.hero{flex-direction:column;align-items:stretch;gap:10px;padding:12px 12px 22px}
+.hero:before{flex:none;width:100%;height:auto;aspect-ratio:4/3;background-size:contain;background-position:center}
+.hero>div{flex:none;width:100%;max-width:none;text-align:center;padding:6px 8px}
+.hero h1{font-size:clamp(23px,6vw,34px);line-height:1.14;max-width:none}
+.hero p{font-size:15px;margin:10px auto 14px}
+.hero .yellow{font-size:15px;padding:11px 20px}
+}
 </style></head>
 <body><header><button aria-label="Abrir menú" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><div class="logo">⚙ TOYS <b>RC</b><div style="font-size:10px;font-style:italic;font-weight:normal">Diversión, potencia y realismo en tus manos</div></div><div class="toplinks"><a href="#inicio">Inicio</a><a href="#productos">Catálogo</a><a href="#productos">Ofertas</a><a href="#contacto">Nosotros</a><a href="#contacto">Contacto</a><a href="#search">⌕</a></div><button aria-label="Ver carrito" onclick="viewCart()">🛒 <span id="count">0</span></button></header><nav><a href="#inicio">Inicio</a><a href="#categorias">Categorías</a><a href="#productos">Productos</a><a href="#contacto">Contacto</a></nav><section class="hero" id="inicio"><div><h1>Conquista<br><em>cualquier terreno</em></h1><p>con nuestros juguetes RC</p><a href="#productos"><button class="yellow">Comprar ahora →</button></a></div></section><section class="benefits"><div><span>🚚</span> Envíos a todo Ecuador</div><div><span>🛡️</span> Compra segura y confiable</div><div><span>💳</span> Transferencia bancaria</div><div><span>🎧</span> Soporte personalizado</div></section><main><h2 id="categorias">Categorías</h2><div class="categories" id="cats"></div><h2 id="productos">Productos Destacados</h2><input id="search" placeholder="Buscar juguetes RC..." aria-label="Buscar productos" oninput="render()"><div class="products" id="products"></div></main><footer id="contacto">TOYS RC · Ecuador<br>Catálogo de demostración: precios y disponibilidad pendientes de confirmación.</footer>
 <script>
